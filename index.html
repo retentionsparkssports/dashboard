@@ -640,17 +640,17 @@ const MAIN_EXPORT_CSV = `https://docs.google.com/spreadsheets/d/${MAIN_WORKBOOK_
 // Fallback kedua: pub CSV (kalau workbook di-"Publish to web")
 const MAIN_PUB_CSV = `https://docs.google.com/spreadsheets/d/${MAIN_WORKBOOK_ID}/pub?gid=${MAIN_SHEET_GID}&output=csv`;
 
-// SAR Dictionary — the original "[Automated] SAR Database" sheet
-// (1OGZnco...) is not shared for anonymous CSV export, so we instead read
-// its "SAR Dictionary" tab in the same workbook, which mirrors it via
-// IMPORTRANGE. Loaded by gid (stable across tab renames), with the sheet
-// name and a "pub" export as fallbacks.
-const SAR_SHEET_ID   = RETENTION_WORKBOOK_ID;
-const SAR_SHEET_GID  = '1188717085';
-const SAR_SHEET_NAME = 'SAR Dictionary';
-const SAR_CSV = `https://docs.google.com/spreadsheets/d/${SAR_SHEET_ID}/gviz/tq?tqx=out:csv&gid=${SAR_SHEET_GID}`;
+// SAR Dictionary — tab "[Automated] SAR Database" di workbook "SAR Dictionary per Branch".
+// Kolom: B = Code Name, E = Status (Active / Voluntary Resign / Terminated), G = Actual Join Date.
+// Header ada di baris 4 (baris 1-3 berisi filter/judul) — parser mencari baris header otomatis.
+// Loaded by gid (stable across tab renames), with the sheet name and a "pub" export as fallbacks.
+// headers=0 supaya gviz tidak menebak/menggabung baris header sendiri.
+const SAR_SHEET_ID   = '1OGZnco_Qvez83zB6e6gjlxnvcauXH_T9p-s6N44fx1s';
+const SAR_SHEET_GID  = '343037662';
+const SAR_SHEET_NAME = '[Automated] SAR Database';
+const SAR_CSV = `https://docs.google.com/spreadsheets/d/${SAR_SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&gid=${SAR_SHEET_GID}`;
 // Fallback: same workbook, looked up by tab name instead of gid
-const SAR_CSV_ALT = `https://docs.google.com/spreadsheets/d/${SAR_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SAR_SHEET_NAME)}`;
+const SAR_CSV_ALT = `https://docs.google.com/spreadsheets/d/${SAR_SHEET_ID}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(SAR_SHEET_NAME)}`;
 // Second fallback: pub CSV (if the workbook was published to web)
 const SAR_PUB_CSV = `https://docs.google.com/spreadsheets/d/${SAR_SHEET_ID}/pub?gid=${SAR_SHEET_GID}&output=csv`;
 
